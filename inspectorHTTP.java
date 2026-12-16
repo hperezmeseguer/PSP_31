@@ -23,6 +23,12 @@ public class inspectorHTTP {
 
         try {
 
+            HttpRequest peticion = HttpRequest.newBuilder()
+                    .uri(URI.create(url)).timeout(Duration.ofSeconds(4))
+                    .GET().build();
+
+            HttpResponse<String> respuesta = cliente.send(peticion, HttpResponse.BodyHandlers.ofString());
+
         } catch (HttpTimeoutException e){
 
             System.out.println("Error: el servidor tarda mucho. Tiempo agotado");
