@@ -20,5 +20,26 @@ public class inspectorHTTP {
         System.out.println("Dame una URL: ");
 
         String url = teclado.nextLine();
+
+        try {
+
+        } catch (HttpTimeoutException e){
+
+            System.out.println("Error: el servidor tarda mucho. Tiempo agotado");
+
+        } catch (IOException e){
+
+            System.out.println("Error: no se pudo conectar con el servidor");
+
+        } catch (InterruptedException e){
+
+            System.out.println("Error: peticion interrumpida");
+
+        } catch (IllegalArgumentException e){
+
+            System.out.println("Error: URL no válida");
+        }
+
+        teclado.close();
     }
 }
