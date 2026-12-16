@@ -20,7 +20,7 @@ public class inspectorHTTP {
         System.out.println("Dame una URL: ");
 
         String url = teclado.nextLine();
-        
+
 
         try {
 
@@ -34,6 +34,24 @@ public class inspectorHTTP {
             int codigo = respuesta.statusCode();
 
             System.out.println("Código de estado: " + codigo);
+
+            
+            if (codigo >= 200 && codigo < 300) {
+
+                System.out.println("Estado: Exito");
+
+            } else if (codigo >= 300 && codigo < 400) {
+
+                System.out.println("Estado: Redireccion");
+
+            } else if (codigo >= 400 && codigo < 500) {
+
+                System.out.println("Estado: Error del cliente");
+
+            } else if (codigo >= 500 && codigo < 600) {
+
+                System.out.println("Estado: Error del servidor");
+            }
 
 
         } catch (HttpTimeoutException e){
