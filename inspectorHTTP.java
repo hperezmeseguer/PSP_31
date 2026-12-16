@@ -53,6 +53,9 @@ public class inspectorHTTP {
                 System.out.println("Estado: Error del servidor");
             }
 
+            
+            System.out.println("Número de caracteres: " + respuesta.body().length());
+
 
         } catch (HttpTimeoutException e){
 
