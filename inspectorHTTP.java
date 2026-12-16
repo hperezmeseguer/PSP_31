@@ -53,8 +53,17 @@ public class inspectorHTTP {
                 System.out.println("Estado: Error del servidor");
             }
 
-            
+
             System.out.println("Número de caracteres: " + respuesta.body().length());
+
+            if (codigo == 200){
+
+                Path fichero = Path.of("pagina.html");
+
+                Files.writeString(fichero, respuesta.body());
+
+                System.out.println("HTML guardado en el fichero 'pagina.html'");
+            }
 
 
         } catch (HttpTimeoutException e){
