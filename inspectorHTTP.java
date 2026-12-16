@@ -20,6 +20,7 @@ public class inspectorHTTP {
         System.out.println("Dame una URL: ");
 
         String url = teclado.nextLine();
+        
 
         try {
 
@@ -28,6 +29,12 @@ public class inspectorHTTP {
                     .GET().build();
 
             HttpResponse<String> respuesta = cliente.send(peticion, HttpResponse.BodyHandlers.ofString());
+
+
+            int codigo = respuesta.statusCode();
+
+            System.out.println("Código de estado: " + codigo);
+
 
         } catch (HttpTimeoutException e){
 
